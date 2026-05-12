@@ -1,0 +1,25 @@
+.crud-container {
+  padding: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+
+  .add-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+
+    mat-form-field {
+      flex: 1;
+    }
+  }
+
+  .table-wrapper {
+    border-radius: 8px;
+    overflow: hidden;
+
+    table {
+      width: 100%;
+    }
+  }
+}

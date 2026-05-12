@@ -1,0 +1,16 @@
+<mat-toolbar color="primary">
+  <mat-icon class="logo-icon">rocket_launch</mat-icon>
+  <span>Lab Angular 19</span>
+
+  <span class="spacer"></span>
+
+  @if (!authService.isLogged()) {
+    <button mat-button (click)="goToLogin()"><mat-icon>login</mat-icon> Login</button>
+  } @else {
+    <span class="user-welcome">Hola, {{ authService.getUsername() }}</span>
+
+    <button mat-raised-button color="warn" (click)="authService.logout()">
+      <mat-icon>logout</mat-icon> Salir
+    </button>
+  }
+</mat-toolbar>

@@ -1,59 +1,47 @@
-# AngularLab
+# Práctica de Angular: Galería y Autenticación Reactiva
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+Este proyecto es una aplicación desarrollada con **Angular 21** que demuestra la implementación de componentes reactivos, manipulación avanzada del DOM mediante directivas y gestión de flujos de datos asíncronos con **RxJS**.
 
-## Development server
+## 🚀 Hitos del Proyecto
 
-To start a local development server, run:
+### 1. Gestión de Estado y RxJS (Autenticación)
 
-```bash
-ng serve
-```
+Uno de los puntos clave ha sido la transformación del servicio de autenticación para simular un comportamiento de red real:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Flujo Asíncrono:** Uso del operador `of()` para crear observables y `delay(2000)` para simular latencia de servidor.
+- **Efectos Secundarios:** Implementación del operador `tap()` para persistir el estado de la sesión en el `localStorage` sin interferir en la emisión del dato principal.
+- **Gestión de la UI:** El componente de Login utiliza el bloque `complete` de la suscripción para ocultar el indicador de carga (`mat-spinner`), asegurando que la interfaz se libere independientemente del resultado del login.
 
-## Code scaffolding
+### 2. Directivas Personalizadas y Manipulación del DOM
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Se ha desarrollado la directiva `appRotate` para gestionar la rotación de elementos:
 
-```bash
-ng generate component component-name
-```
+- **Lógica Diferenciada:** La directiva detecta el tipo de etiqueta (tagName) para aplicar rotaciones horarias (imágenes) o antihorarias (títulos).
+- **Seguridad:** Uso de `Renderer2` para modificar estilos, siguiendo las buenas prácticas de Angular para evitar el acceso directo al DOM.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 3. Pipes y Transformación de Datos
 
-```bash
-ng generate --help
-```
+- **Filtros Personalizados:** Creación de pipes para formatear metadatos de las fotos y gestionar la información de paginación.
+- **Paginación de Miniaturas:** Lógica de "slicing" para mostrar grupos de 3 imágenes, mejorando la experiencia de usuario en galerías extensas.
 
-## Building
+### 4. Experiencia de Usuario y Accesibilidad (UX/A11y)
 
-To build the project run:
+- **Feedback Visual:** Implementación de un estado `isLoading` que deshabilita acciones y muestra retroalimentación visual durante procesos asíncronos.
+- **Estándares de Seguridad:** Inclusión de atributos `autocomplete` ("username" y "current-password") y etiquetas `mat-label` para cumplir con las recomendaciones de accesibilidad de Chromium.
 
-```bash
-ng build
-```
+## 🛠️ Tecnologías Utilizadas
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- **Angular Material:** Para componentes de interfaz (Cards, Buttons, Spinners, Icons).
+- **SCSS:** Estilos modulares y variables para una interfaz limpia y centrada.
+- **TypeScript:** Tipado estricto para modelos de datos (Interfaces de Fotos y Credenciales).
 
-## Running unit tests
+## 📦 Instalación y Ejecución
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Ejecutar `npm install` para instalar las dependencias.
+2. Ejecutar `ng serve` para iniciar el servidor de desarrollo.
+3. Acceder a `http://localhost:4200`.
 
-```bash
-ng test
-```
+_Credenciales de prueba:_
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Usuario:** `admin`
+- **Contraseña:** `1234`

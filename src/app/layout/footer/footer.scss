@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+.main-footer {
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 50px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+  background-color: #fafafa;
+
+  .footer-content {
+    p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    a {
+      color: #3f51b5;
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

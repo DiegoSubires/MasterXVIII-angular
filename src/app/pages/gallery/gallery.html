@@ -1,0 +1,81 @@
+<div class="gallery-layout">
+  <div class="title-header">
+    <h3 appRotate step="45" #titulo="appRotate">
+      {{ selectedPhoto.title | photoMeta: selectedPhoto.id }}
+    </h3>
+  </div>
+
+  <div class="main-view">
+    <button
+      type="button"
+      mat-icon-button
+      color="warn"
+      class="reset-btn"
+      (click)="titulo.reset(); imgRot.reset()"
+      title="Resetear rotación"
+    >
+      <mat-icon>restart_alt</mat-icon>
+    </button>
+
+    <img
+      [src]="selectedPhoto.src"
+      appRotate
+      #imgRot="appRotate"
+      step="15"
+      class="selected-img"
+      [style.width.px]="imageWidth"
+      [style.max-height.px]="imageWidth > 500 ? imageWidth : 500"
+      [alt]="selectedPhoto.title"
+      [title]="'Click para rotar: ' + selectedPhoto.title"
+    />
+  </div>
+
+  <div class="controls">
+    <button type="button" mat-raised-button (click)="prev()">Anterior</button>
+    <button type="button" mat-raised-button color="primary" (click)="play()" [disabled]="isPlaying">
+      Play
+    </button>
+    <button type="button" mat-raised-button color="warn" (click)="stop()" [disabled]="!isPlaying">
+      Stop
+    </button>
+    <button type="button" mat-raised-button (click)="next()">Siguiente</button>
+    <button type="button" mat-icon-button (click)="zoomIn()"><mat-icon>zoom_in</mat-icon></button>
+    <button type="button" mat-icon-button (click)="zoomOut()"><mat-icon>zoom_out</mat-icon></button>
+  </div>
+
+  <div class="pagination-section">
+    <p class="page-info">{{ pageIndex | pageInfo: totalPages }}</p>
+
+    <div class="thumbnail-container">
+      <button
+        type="button"
+        mat-mini-fab
+        color="accent"
+        (click)="prevPage()"
+        title="Página anterior"
+      >
+        <mat-icon>navigate_before</mat-icon>
+      </button>
+
+      <div class="thumbnail-list">
+        @for (photo of photos | slice: startSlice : endSlice; track photo.id) {
+          <img
+            [src]="photo.src"
+            (click)="selectPhoto(photos.indexOf(photo))"
+            [class.active]="photo.id === selectedPhoto.id"
+          />
+        }
+      </div>
+
+      <button
+        type="button"
+        mat-mini-fab
+        color="accent"
+        (click)="nextPage()"
+        title="Página siguiente"
+      >
+        <mat-icon>navigate_next</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

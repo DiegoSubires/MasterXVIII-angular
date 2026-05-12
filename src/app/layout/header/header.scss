@@ -1,0 +1,23 @@
+@use '@angular/material' as mat;
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.logo-icon {
+  margin-right: 10px;
+}
+
+.user-welcome {
+  font-size: 14px;
+  margin-right: 15px;
+  font-weight: 300;
+  font-style: italic;
+}
+
+// Estilo opcional para que el toolbar tenga una sombra suave
+mat-toolbar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 100;
+}

@@ -1,0 +1,36 @@
+<div class="profile-container">
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <div mat-card-avatar class="profile-header-image">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <mat-card-title>Perfil de Usuario</mat-card-title>
+      <mat-card-subtitle>Información de la cuenta</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-divider></mat-divider>
+      <div class="info-section">
+        <p>
+          <mat-icon color="primary">email</mat-icon>
+          <strong>Email:</strong> admin@test.com
+        </p>
+        <p>
+          <mat-icon color="primary">verified_user</mat-icon>
+          <strong>Rol:</strong> Administrador
+        </p>
+        <p>
+          <mat-icon color="primary">calendar_today</mat-icon>
+          <strong>Miembro desde:</strong> Mayo 2026
+        </p>
+      </div>
+      <mat-divider></mat-divider>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button type="button" color="warn" (click)="authService.logout()">
+        <mat-icon>logout</mat-icon> Cerrar Sesión
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
